@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AA KIYAWA COLLECTIONS</title>
+  <style>
+    :root {
+      --bg: #f6f4f1;
+      --surface: #ffffff;
+      --ink: #1b1817;
+      --muted: #6b635e;
+      --accent: #8b5e34;
+      --wa: #16a34a;
+      --border: #e5dfd8;
+      --badge-bg: #fef3c7;
+      --badge-ink: #92400e;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 16px;
+      position: static;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header > div { min-width: 0; flex: 1 1 240px; }
+    header h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.4px; }
+    header p { margin: 3px 0 0; font-size: 0.83rem; color: #e2dbd4; }
+
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 14px auto;
+      padding: 0 12px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .container > section,
+    .container > aside { min-width: 0; }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .card-trigger { cursor: pointer; }
+    .card img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #e5dfd8;
+      display: block;
+    }
+    .card h3 { margin: 10px 0 4px; font-size: 1rem; }
+    .card .desc { margin: 0 0 8px; font-size: 0.83rem; color: var(--muted); }
+    .price-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .old-price { text-decoration: line-through; color: var(--muted); font-size: 0.86rem; }
+    .new-price { font-weight: 700; color: var(--accent); font-size: 1.05rem; }
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 6px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      position: static;
+      top: auto;
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 1.05rem; }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #faf8f5;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 8px 0 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      border: 1px solid #d6cfc7;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm { width: auto; padding: 8px 12px; font-size: 0.85rem; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-secondary { background: #ede7e0; color: var(--ink); }
+    .btn-wa { background: var(--wa); color: #fff; margin-bottom: 8px; }
+    .btn-call { background: #ede7e0; color: var(--ink); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid #6b635e; }
+    .status { font-size: 0.82rem; color: var(--accent); margin-top: 8px; min-height: 18px; }
+    .footer-note { font-size: 0.78rem; color: var(--muted); margin-top: 10px; }
+
+    .site-footer {
+      text-align: center;
+      padding: 20px 16px 28px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .site-footer a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Product Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 24, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .modal-top h3 { margin: 0; font-size: 1.08rem; }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-main-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f1ede8;
+      display: block;
+    }
+    .modal-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .modal-thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .modal-thumb.active { border-color: var(--ink); }
+    .modal-desc { margin: 12px 0 8px; font-size: 0.92rem; color: var(--muted); }
+
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      header { position: sticky; top: 0; padding: 16px 20px; }
+      .container {
+        grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+        margin: 20px auto;
+        padding: 0 16px 40px;
+        gap: 20px;
+      }
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px;
+      }
+      .card { padding: 12px; }
+      .card img { height: 155px; }
+      .panel { position: sticky; top: 84px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1 id="store-name">AA KIYAWA COLLECTIONS</h1>
+      <p id="store-tagline"></p>
+    </div>
+    <div class="header-actions">
+      <a id="header-call" class="btn btn-sm btn-outline" href="#">Call Owner</a>
+      <a id="header-wa" class="btn btn-sm" style="background:var(--wa);color:#fff;" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div id="filters" class="toolbar"></div>
+      <div id="products" class="grid"></div>
+    </section>
+
+    <aside class="panel">
+      <h2>Selected Items</h2>
+      <div id="cart-items">No items picked yet.</div>
+      <div class="meta-row">
+        <span>No. of items picked</span>
+        <strong id="items-picked-count">0</strong>
+      </div>
+      <div class="total-box">
+        <span>Total</span>
+        <span id="cart-total">₦0</span>
+      </div>
+
+      <input id="buyer-name" type="text" placeholder="Your full name" />
+      <input id="buyer-phone" type="tel" placeholder="Your phone number" />
+      <textarea id="buyer-note" rows="2" placeholder="Delivery area, color/size preference, or question"></textarea>
+
+      <button id="submit-wa" class="btn btn-wa" type="button">Notify Owner on WhatsApp</button>
+      <a id="panel-call" class="btn btn-call" href="#">Call Owner to Complete Deal</a>
+      <div id="status-msg" class="status"></div>
+      <div class="footer-note" id="location-note"></div>
+    </aside>
+  </main>
+
+  <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="modal-title">Product Preview</h3>
+        <button id="modal-close" class="modal-close" type="button">Close</button>
+      </div>
+      <img id="modal-img" class="modal-main-img" src="" alt="" />
+      <div id="modal-thumbs" class="modal-thumbs"></div>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-price" class="price-row"></div>
+      <button id="modal-pick" class="btn btn-primary" type="button">Pick Item</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Developed by <a href="https://247midigital.github.io/247midigital/" target="_blank" rel="noopener">247 Mi-Digital Services Limited</a>
+  </footer>
+
+  <script>
+    const STORE_CONFIG = {
+      storeName: "AA KIYAWA COLLECTIONS",
+      tagline: "Veils, abayas, scarves, winter caps, sleeves, camisoles, watches, jewelry, shoes, kitchenware & more • Kano State",
+      locationNote: "Serving customers in Kano State & nationwide via delivery.",
+      currency: "₦",
+      ownerWhatsApp: "2348102442891",
+      displayPhone: "+234 810 244 2891",
+      notificationEndpoint: "",
+      markupAmount: 1500,
+      discountAmount: 1500
+    };
+
+    const RAW_PRODUCTS = [
+      // VEILS
+      { id: "v-chantilly-l", name: "Chantilly Veil — Big Size", category: "Veils", basePrice: 7000, desc: "Big size Chantilly veil.", image: "chantilly-big.jpg" },
+      { id: "v-chantilly-m", name: "Chantilly Veil — Medium", category: "Veils", basePrice: 5000, desc: "Medium size Chantilly veil.", image: "chantilly-medium.jpg" },
+      { id: "v-net-m", name: "Net Veil — Medium Size", category: "Veils", basePrice: 15000, desc: "Embroidered/patterned net veil, medium size.", image: "net-veil-medium.jpg" },
+      { id: "v-asma-m", name: "Asma Veil — Medium Size", category: "Veils", basePrice: 3500, desc: "Medium size Asma veil (plain, lace, 2-tone gezner, ombre, Ugaasadda gold, check & prints).", image: "asma-veil-medium.jpg" },
+      { id: "v-mandil", name: "Mandil", category: "Veils", basePrice: 3500, desc: "Patterned wrap/mandil with fringe detail.", image: "mandil.jpg" },
+      { id: "v-metallic-m", name: "Metallic Veil China — Medium Size", category: "Veils", basePrice: 13000, desc: "Metallic China veil, medium size.", image: "metallic-veil-medium.jpg" },
+      { id: "v-metallic-l", name: "Metallic Veil China — Big Size", category: "Veils", basePrice: 18000, desc: "Metallic China veil, big size.", image: "metallic-veil-big.jpg" },
+      { id: "v-mesh-m", name: "Mesh Veil — Medium Size", category: "Veils", basePrice: 3000, desc: "Shimmering mesh veil in assorted colors, medium size.", image: "mesh-veil-medium.jpg" },
+      { id: "v-mesh-l", name: "Mesh Veil — Big Size", category: "Veils", basePrice: 6000, desc: "Shimmering mesh veil in assorted colors, big size.", image: "mesh-veil-big.jpg" },
+
+      // SCARVES & WEAR
+      { id: "s-abaya-colorblock", name: "Color-Block Modest Abaya", category: "Scarves & Wear", basePrice: 10000, desc: "Two-tone modest abayas in assorted color combinations.", image: "abaya-colorblock.jpg" },
+      { id: "s-scarf", name: "Scarf (Assorted Prints)", category: "Scarves & Wear", basePrice: 1200, desc: "Lightweight head scarves in multiple prints.", image: "scarf.jpg" },
+      { id: "s-camisole", name: "Camisole (Assorted Colors)", category: "Scarves & Wear", basePrice: 2500, desc: "Fitted inner camisole in multiple colors.", image: "camisole.jpg" },
+      { id: "s-sleeve", name: "Hand Sleeve (Assorted Colors)", category: "Scarves & Wear", basePrice: 1000, desc: "Stretch arm sleeves for modest wear.", image: "hand-sleeve.jpg" },
+      { id: "c-winter-adult", name: "Winter Cap & Neck Warmer (Adult)", category: "Scarves & Wear", basePrice: 1700, desc: "Fleece-lined knit beanie with neck warmer.", image: "winter-cap-adult.jpg" },
+      { id: "c-winter-baby", name: "Baby Winter Hat & Neck Warmer Set", category: "Scarves & Wear", basePrice: 3500, desc: "Pom-pom knit baby hat and neck warmer set.", image: "winter-cap-baby.jpg" },
+      { id: "c-winter-striped", name: "Striped Knit Winter Cap & Neck Warmer", category: "Scarves & Wear", basePrice: 3000, desc: "Striped knit cap and face/neck warmer set.", image: "winter-cap-striped.jpg" },
+
+      // WATCHES & JEWELLERY
+      { id: "w-gold", name: "Ladies Watch — Gold / Fashion Set", category: "Watches & Jewellery", basePrice: 4500, desc: "Gold-tone & Citizen-style ladies wristwatches in gift box.", image: "watch-gold.jpg", gallery: ["watch-gold.jpg", "watch-gold-fashion.jpg"] },
+      { id: "w-silver", name: "Ladies Watch — Silver / Classic", category: "Watches & Jewellery", basePrice: 3500, desc: "Silver, two-tone & rectangular classic wristwatches.", image: "watch-silver.jpg" },
+      { id: "j-fo-gold", name: "F.O Gold Jewellery Set", category: "Watches & Jewellery", basePrice: 7000, desc: "Gold-tone necklace and matching earrings sets.", image: "jewelry-fo-gold.jpg" },
+      { id: "j-earrings", name: "Drop & Tassel Earrings (Assorted)", category: "Watches & Jewellery", basePrice: 2000, desc: "Fashionable dangling and statement earrings.", image: "earrings-assorted.jpg" },
+
+      // BAGS
+      { id: "b-bagco-pleated", name: "BAGCO Pleated Top-Handle Bag", category: "Bags", basePrice: 28000, desc: "JF012606195 • 25×10×12.5cm with strap.", image: "bagco-pleated.jpg" },
+
+      // SHOES
+      { id: "sh-gz2-slides", name: "GZ2 Embellished & Rosette Flat Slides", category: "Shoes", basePrice: 16000, desc: "Assorted flat slides (sizes 25–30 & 31–36).", image: "shoes-gz2-slides.jpg" },
+      { id: "sh-mm25134", name: "MM25134 Rosette Kitten-Heel Mules", category: "Shoes", basePrice: 24000, desc: "Sizes 36–41 available in assorted colors.", image: "shoes-mm25134.jpg" },
+      { id: "sh-flat-mules", name: "2603-2 & 2510-132 Flat Mules", category: "Shoes", basePrice: 20000, desc: "Assorted flat mules (check red-X sold colors).", image: "shoes-flat-mules.jpg" },
+      { id: "sh-cls75809", name: "CLS-75809 Buckle Kitten-Heel Mules", category: "Shoes", basePrice: 19000, desc: "Navy, burgundy, and cream kitten-heel mules.", image: "shoes-cls75809.jpg" },
+
+      // KITCHEN UTENSILS
+      { id: "k-pots-7pc", name: "7-Piece Stainless Pot Set", category: "Kitchen Utensils", basePrice: 38000, desc: "Nested stainless steel cooking pots with lids.", image: "pots-7pc.jpg", gallery: ["pots-7pc.jpg", "pots-7pc1.jpg"] },
+      { id: "k-knife-pastel", name: "6-Piece Pastel Kitchen Knife Set", category: "Kitchen Utensils", basePrice: 2500, desc: "Color-coded kitchen knives, peeler & scissors.", image: "knife-set-pastel.jpg" },
+      { id: "k-knife-board", name: "Knife, Scissors & Chopping Board Set", category: "Kitchen Utensils", basePrice: 7000, desc: "Boxed kitchen knives, scissors, and cutting board.", image: "knife-board-set.jpg" },
+      { id: "k-bowls-12pc", name: "12-Piece Floral Bowls & Plates Set", category: "Kitchen Utensils", basePrice: 9500, desc: "Matching bowls and plates set.", image: "bowls-plates-12pc.jpg" },
+      { id: "k-vacuum-flask", name: "Stainless Steel Vacuum Flask", category: "Kitchen Utensils", basePrice: 5000, desc: "Insulated steel flask with cup lid.", image: "vacuum-flask.jpg" },
+      { id: "k-wok-wood", name: "Non-Stick Wok / Frying Pan (Wood Handle)", category: "Kitchen Utensils", basePrice: 5500, desc: "Deep non-stick frying pan with wooden handle.", image: "wok-wood-handle.jpg" },
+      { id: "k-grey-jug-set", name: "Grey & Gold Jug + 4 Cups Tray Set", category: "Kitchen Utensils", basePrice: 16000, desc: "Ribbed pitcher with 4 cups and gold-handle tray.", image: "grey-jug-set.jpg" },
+      { id: "k-gold-jug-set", name: "Gold Water Jug & 6 Tumblers Set", category: "Kitchen Utensils", basePrice: 9000, desc: "Faceted gold-tone water jug with 6 matching cups.", image: "gold-jug-6cups.jpg" },
+      { id: "k-amber-jug-set", name: "Amber Gold Jug & 4 Tumblers Set", category: "Kitchen Utensils", basePrice: 8500, desc: "Gold-rimmed amber pitcher with 4 matching glasses.", image: "amber-jug-4cups.jpg" },
+      { id: "k-juicy-jug-set", name: "Juicy 5-Piece Jug & 4 Glasses Set", category: "Kitchen Utensils", basePrice: 6000, desc: "Pink/clear pitcher with 4 ribbed drinking glasses.", image: "juicy-jug-set.jpg" },
+      { id: "k-ruby-tray-set", name: "Ruby Red Covered Bowls & Tray Set", category: "Kitchen Utensils", basePrice: 4500, desc: "2 lidded red bowls on matching serving tray.", image: "ruby-tray-set.jpg" },
+      { id: "k-kettle", name: "Electric Stainless Kettle", category: "Kitchen Utensils", basePrice: 9000, desc: "Quick-boil BPA-free one-touch electric kettle.", image: "electric-kettle.jpg" },
+
+      // BEAUTY & CARE
+      { id: "beauty-soap", name: "Rice Milk Soap", category: "Beauty & Care", basePrice: 1000, desc: "Skincare bar soap.", image: "rice-milk-soap.jpg" },
+      { id: "beauty-lip-2in1", name: "2-in-1 Lip Gloss Keychain", category: "Beauty & Care", basePrice: 700, desc: "Pocket lip gloss with mini heart charm.", image: "lip-gloss-2in1.jpg" },
+      { id: "beauty-lip-mask", name: "Xtra Smooth Fruit Lip Mask", category: "Beauty & Care", basePrice: 1000, desc: "Hydrating lip mask tubes in assorted scents.", image: "lip-mask-fruit.jpg" },
+      { id: "beauty-lip-balm", name: "Fruit-Shaped Lip Balm", category: "Beauty & Care", basePrice: 550, desc: "Mini ball & strawberry lip balms.", image: "lip-balm-fruit.jpg" },
+      { id: "beauty-magic-gloss", name: "Magic Lipgloss (Glitter Wand)", category: "Beauty & Care", basePrice: 700, desc: "Color-changing clear glitter lipgloss wands.", image: "magic-lipgloss.jpg" },
+      { id: "beauty-avocado-gloss", name: "Avocado Magic Lipgloss", category: "Beauty & Care", basePrice: 700, desc: "Cute avocado-print color-changing lipgloss.", image: "avocado-lipgloss.jpg" },
+      { id: "beauty-butterfly-gloss", name: "2-in-1 Butterfly Lipgloss Keychain", category: "Beauty & Care", basePrice: 650, desc: "Butterfly-print lipgloss with hanging mini charm.", image: "butterfly-lipgloss.jpg" }
+    ];
+
+    const PRODUCTS = RAW_PRODUCTS.map((p) => {
+      const markup = STORE_CONFIG.markupAmount || 0;
+      const discount = STORE_CONFIG.discountAmount || 0;
+      const displayPrice = p.basePrice + markup;
+      const finalPrice = Math.max(0, displayPrice - discount);
+      const images = p.gallery && p.gallery.length ? p.gallery : [p.image];
+      return { ...p, images, displayPrice, discount, finalPrice };
+    });
+
+    const cart = {};
+    let activeCategory = "All";
+    let modalProductId = null;
+    const fmt = (n) => `${STORE_CONFIG.currency}${Number(n).toLocaleString()}`;
+
+    function initHeader() {
+      document.title = STORE_CONFIG.storeName;
+      document.getElementById("store-name").textContent = STORE_CONFIG.storeName;
+      document.getElementById("store-tagline").textContent = STORE_CONFIG.tagline;
+      document.getElementById("location-note").textContent = STORE_CONFIG.locationNote;
+
+      const telHref = `tel:+${STORE_CONFIG.ownerWhatsApp.replace(/^\+/, "")}`;
+      document.getElementById("header-call").href = telHref;
+      document.getElementById("panel-call").href = telHref;
+      document.getElementById("panel-call").textContent = `Call ${STORE_CONFIG.displayPhone}`;
+
+      document.getElementById("header-wa").href =
+        `https://wa.me/${STORE_CONFIG.ownerWhatsApp.replace(/^\+/, "")}`;
+    }
+
+    function renderFilters() {
+      const categories = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
+      document.getElementById("filters").innerHTML = categories
+        .map((cat) => `<button class="chip ${cat === activeCategory ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>`)
+        .join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const list = activeCategory === "All" ? PRODUCTS : PRODUCTS.filter((p) => p.category === activeCategory);
+      document.getElementById("products").innerHTML = list
+        .map((p) => `
+          <article class="card">
+            <div class="card-trigger" onclick="openModal('${p.id}')">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=AA+Kiyawa'" />
+              <h3>${p.name}</h3>
+              <p class="desc">${p.desc || ""}</p>
+              <div class="price-row">
+                ${p.discount > 0 ? `<span class="old-price">${fmt(p.displayPrice)}</span>` : ""}
+                <span class="new-price">${fmt(p.finalPrice)}</span>
+                ${p.discount > 0 ? `<span class="badge">Save ${fmt(p.discount)}</span>` : ""}
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-secondary" type="button" onclick="openModal('${p.id}')">View</button>
+              <button class="btn btn-primary" type="button" onclick="addToCart('${p.id}')">Pick Item</button>
+            </div>
+          </article>
+        `)
+        .join("");
+    }
+
+    function openModal(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      modalProductId = id;
+
+      document.getElementById("modal-title").textContent = p.name;
+      document.getElementById("modal-desc").textContent = p.desc || "";
+      document.getElementById("modal-price").innerHTML = `
+        ${p.discount > 0 ? `<span class="old-price">${fmt(p.displayPrice)}</span>` : ""}
+        <span class="new-price">${fmt(p.finalPrice)}</span>
+        ${p.discount > 0 ? `<span class="badge">Save ${fmt(p.discount)}</span>` : ""}
+      `;
+
+      const mainImg = document.getElementById("modal-img");
+      const thumbsEl = document.getElementById("modal-thumbs");
+      mainImg.src = p.images[0];
+      mainImg.alt = p.name;
+
+      if (p.images.length > 1) {
+        thumbsEl.innerHTML = p.images
+          .map((src, idx) => `
+            <img
+              src="${src}"
+              alt="${p.name} view ${idx + 1}"
+              class="modal-thumb ${idx === 0 ? "active" : ""}"
+              onclick="selectModalImage('${src}', this)"
+            />
+          `)
+          .join("");
+      } else {
+        thumbsEl.innerHTML = "";
+      }
+
+      document.getElementById("product-modal").classList.add("open");
+    }
+
+    function selectModalImage(src, el) {
+      document.getElementById("modal-img").src = src;
+      document.querySelectorAll(".modal-thumb").forEach((t) => t.classList.remove("active"));
+      if (el) el.classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("product-modal").classList.remove("open");
+      modalProductId = null;
+    }
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("product-modal").addEventListener("click", (e) => {
+      if (e.target.id === "product-modal") closeModal();
+    });
+    document.getElementById("modal-pick").addEventListener("click", () => {
+      if (!modalProductId) return;
+      addToCart(modalProductId);
+      closeModal();
+      document.getElementById("status-msg").textContent = "Added to Selected Items.";
+    });
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+
+    function renderCart() {
+      const el = document.getElementById("cart-items");
+      const countEl = document.getElementById("items-picked-count");
+      const entries = Object.entries(cart);
+
+      if (!entries.length) {
+        el.innerHTML = "No items picked yet.";
+        countEl.textContent = "0";
+        document.getElementById("cart-total").textContent = `${STORE_CONFIG.currency}0`;
+        return;
+      }
+
+      let total = 0;
+      let totalQty = 0;
+      el.innerHTML = entries
+        .map(([id, qty]) => {
+          const p = PRODUCTS.find((x) => x.id === id);
+          total += p.finalPrice * qty;
+          totalQty += qty;
+          return `
+            <div class="cart-row">
+              <div>
+                <div><strong>${p.name}</strong></div>
+                <small style="color:var(--muted)">${fmt(p.finalPrice)} each (was ${fmt(p.displayPrice)})</small>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" type="button" onclick="updateQty('${id}', -1)">-</button>
+                <span>${qty}</span>
+                <button class="qty-btn" type="button" onclick="updateQty('${id}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      countEl.textContent = String(totalQty);
+      document.getElementById("cart-total").textContent = fmt(total);
+    }
+
+    async function sendSilentNotification(payload) {
+      if (!STORE_CONFIG.notificationEndpoint) return;
+      try {
+        await fetch(STORE_CONFIG.notificationEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {
+        console.warn("Silent notification failed:", e);
+      }
+    }
+
+    document.getElementById("submit-wa").addEventListener("click", async () => {
+      const entries = Object.entries(cart);
+      const status = document.getElementById("status-msg");
+      if (!entries.length) {
+        status.textContent = "Please pick at least one item first.";
+        return;
+      }
+
+      const buyerName = document.getElementById("buyer-name").value.trim() || "Customer";
+      const buyerPhone = document.getElementById("buyer-phone").value.trim() || "Not provided";
+      const buyerNote = document.getElementById("buyer-note").value.trim();
+
+      let total = 0;
+      let totalQty = 0;
+      const itemLines = entries.map(([id, qty]) => {
+        const p = PRODUCTS.find((x) => x.id === id);
+        const sub = p.finalPrice * qty;
+        total += sub;
+        totalQty += qty;
+        return `- ${p.name} x${qty} = ${fmt(sub)}`;
+      });
+
+      const message = [
+        `Hello ${STORE_CONFIG.storeName} (Kano State), I picked these items:`,
+        ...itemLines,
+        `No. of items picked: ${totalQty}`,
+        `Total: ${fmt(total)}`,
+        `Name: ${buyerName}`,
+        `Phone: ${buyerPhone}`,
+        buyerNote ? `Note: ${buyerNote}` : ""
+      ].filter(Boolean).join("\n");
+
+      status.textContent = "Opening WhatsApp...";
+      await sendSilentNotification({
+        store: STORE_CONFIG.storeName,
+        customerName: buyerName,
+        customerPhone: buyerPhone,
+        note: buyerNote,
+        itemsPickedCount: totalQty,
+        items: itemLines.join(" | "),
+        total: fmt(total)
+      });
+
+      const waUrl = `https://wa.me/${STORE_CONFIG.ownerWhatsApp.replace(/^\+/, "")}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener");
+      status.textContent = "Order ready on WhatsApp. You can also call +234 810 244 2891 directly.";
+    });
+
+    initHeader();
+    renderFilters();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
